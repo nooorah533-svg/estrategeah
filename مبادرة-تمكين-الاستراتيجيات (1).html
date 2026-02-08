@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبادرة تمكين الاستراتيجيات النوعية - مجمع السحن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1b5e20;
+            --primary-light: #4caf50;
+            --primary-dark: #0d3d11;
+            --secondary: #66bb6a;
+            --secondary-light: #81c784;
+            --accent: #2e7d32;
+            --success: #388e3c;
+            --bg-main: #f1f8f4;
+            --bg-card: #ffffff;
+            --text-dark: #212121;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+            --gradient-primary: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            --gradient-warm: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 30s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .school-name {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .initiative-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            opacity: 0.95;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .founders {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            animation: slideUp 0.8s ease-out 0.5s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .founder {
+            text-align: center;
+        }
+
+        .founder-label {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-bottom: 0.3rem;
+        }
+
+        .founder-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .founder-icon {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            color: var(--primary);
+            background: rgba(27, 94, 32, 0.05);
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            animation: pageEnter 0.5s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Cairo', sans-serif;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Form Styles */
+        .form-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-label .required {
+            color: var(--accent);
+            margin-right: 0.2rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 2rem;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-main);
+        }
+
+        .file-upload-label:hover {
+            border-color: var(--primary);
+            background: rgba(27, 94, 32, 0.05);
+        }
+
+        .file-icon {
+            font-size: 2rem;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-warm);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-main);
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        tr:hover {
+            background: rgba(26, 95, 122, 0.03);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-edit {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .btn-delete {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Charts */
+        .chart-container {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .chart-bar {
+            margin-bottom: 1.5rem;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 30px;
+            background: var(--bg-main);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 15px;
+            transition: width 1s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 1rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Impact Assessment */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .impact-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .impact-score {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Cairo', sans-serif;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .progress-ring {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: var(--success);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .school-name {
+                font-size: 1.8rem;
+            }
+
+            .initiative-title {
+                font-size: 1rem;
+            }
+
+            .founders {
+                gap: 1.5rem;
+            }
+
+            .founder-name {
+                font-size: 1rem;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            /* Dashboard responsive */
+            div[style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: rgba(27, 94, 32, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: rgba(56, 142, 60, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(102, 187, 106, 0.1);
+            color: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1 class="school-name">🏫 مجمع السحن</h1>
+                <p class="initiative-title">مبادرة تمكين الاستراتيجيات النوعية</p>
+                <div style="margin-top: 1rem; font-size: 1rem; opacity: 0.9;">
+                    <span style="font-weight: 600;">المديرة: أ. هله النفيعي</span>
+                </div>
+            </div>
+            <div class="founders">
+                <div class="founder">
+                    <div class="founder-label">صاحبة المبادرة</div>
+                    <div class="founder-name">
+                        <span class="founder-icon">👩‍🏫</span>
+                        <span>نورة المالكي</span>
+                    </div>
+                </div>
+                <div class="founder">
+                    <div class="founder-label">صاحبة المبادرة</div>
+                    <div class="founder-name">
+                        <span class="founder-icon">👩‍🏫</span>
+                        <span>مشاعل الشريف</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showPage('dashboard')">📊 لوحة التحكم</button>
+            <button class="nav-btn" onclick="showPage('add')">➕ إضافة استراتيجية</button>
+            <button class="nav-btn" onclick="showPage('list')">📋 قائمة الاستراتيجيات</button>
+            <button class="nav-btn" onclick="showPage('impact')">📈 قياس الأثر</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <!-- Header Section -->
+            <div style="background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); color: white; padding: 2rem; border-radius: 16px; margin-bottom: 2rem; box-shadow: var(--shadow-md);">
+                <h2 style="font-family: 'Cairo', sans-serif; font-size: 2rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                    <span>📊</span>
+                    <span>لوحة التحكم الرئيسية</span>
+                </h2>
+                <p style="opacity: 0.9; font-size: 1.1rem;">نظرة شاملة على إنجازات المبادرة</p>
+            </div>
+
+            <!-- Main Stats -->
+            <div class="dashboard-grid">
+                <div class="stat-card" style="background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); color: white;">
+                    <div class="stat-icon" style="background: rgba(255, 255, 255, 0.2); color: white;">👥</div>
+                    <div class="stat-number" id="totalTeachers" style="color: white;">0</div>
+                    <div class="stat-label" style="color: rgba(255, 255, 255, 0.9);">عدد المعلمات المشاركات</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%); color: white;">
+                    <div class="stat-icon" style="background: rgba(255, 255, 255, 0.2); color: white;">📚</div>
+                    <div class="stat-number" id="totalStrategies" style="color: white;">0</div>
+                    <div class="stat-label" style="color: rgba(255, 255, 255, 0.9);">إجمالي الاستراتيجيات</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%); color: white;">
+                    <div class="stat-icon" style="background: rgba(255, 255, 255, 0.2); color: white;">📖</div>
+                    <div class="stat-number" id="totalSubjects" style="color: white;">0</div>
+                    <div class="stat-label" style="color: rgba(255, 255, 255, 0.9);">عدد المواد الدراسية</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%); color: white;">
+                    <div class="stat-icon" style="background: rgba(255, 255, 255, 0.2); color: white;">📄</div>
+                    <div class="stat-number" id="totalWorksheets" style="color: white;">0</div>
+                    <div class="stat-label" style="color: rgba(255, 255, 255, 0.9);">أوراق العمل المرفقة</div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: var(--shadow-sm); border-right: 4px solid #2e7d32;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem;">متوسط التقييم</div>
+                    <div style="font-size: 1.8rem; font-weight: 700; color: var(--primary);" id="dashAvgImpact">-</div>
+                </div>
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: var(--shadow-sm); border-right: 4px solid #4caf50;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem;">نسبة الإنجاز</div>
+                    <div style="font-size: 1.8rem; font-weight: 700; color: var(--primary);" id="dashCompletionRate">-</div>
+                </div>
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: var(--shadow-sm); border-right: 4px solid #66bb6a;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem;">أعلى مادة</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary);" id="dashTopSubject">-</div>
+                </div>
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: var(--shadow-sm); border-right: 4px solid #81c784;">
+                    <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem;">أنشط معلمة</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary);" id="dashTopTeacher">-</div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div class="chart-container">
+                    <h3 class="chart-title">📊 توزيع الاستراتيجيات حسب المادة</h3>
+                    <div id="subjectChart"></div>
+                </div>
+
+                <div class="chart-container">
+                    <h3 class="chart-title">👩‍🏫 أكثر المعلمات مشاركة</h3>
+                    <div id="teacherChart"></div>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div class="chart-container">
+                    <h3 class="chart-title">📈 توزيع التقييمات</h3>
+                    <div id="dashImpactChart"></div>
+                </div>
+
+                <div class="chart-container">
+                    <h3 class="chart-title">🎯 نسبة أوراق العمل</h3>
+                    <div id="worksheetChart"></div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="chart-container">
+                <h3 class="chart-title">⏱️ آخر الاستراتيجيات المضافة</h3>
+                <div id="recentActivities"></div>
+            </div>
+
+            <!-- Top Performers -->
+            <div class="chart-container">
+                <h3 class="chart-title">🏆 الاستراتيجيات المتميزة</h3>
+                <div id="topPerformers"></div>
+            </div>
+        </div>
+
+        <!-- Add Strategy Page -->
+        <div id="add" class="page">
+            <div class="success-message" id="successMessage">
+                <span style="font-size: 1.5rem;">✓</span>
+                <span>تم إضافة الاستراتيجية بنجاح!</span>
+            </div>
+
+            <div class="form-card">
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary); font-family: 'Cairo', sans-serif;">
+                    ➕ إضافة استراتيجية جديدة
+                </h2>
+                <form id="strategyForm" onsubmit="addStrategy(event)">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="required">*</span>
+                            اسم المعلمة
+                        </label>
+                        <input type="text" class="form-input" id="teacherName" required placeholder="أدخل اسم المعلمة">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="required">*</span>
+                            اسم الاستراتيجية
+                        </label>
+                        <input type="text" class="form-input" id="strategyName" required placeholder="أدخل اسم الاستراتيجية">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="required">*</span>
+                            المادة الدراسية
+                        </label>
+                        <input type="text" class="form-input" id="subject" required placeholder="أدخل اسم المادة الدراسية">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">وصف الاستراتيجية</label>
+                        <textarea class="form-textarea" id="description" placeholder="أدخل وصف مختصر للاستراتيجية وأهدافها"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">أوراق العمل (اختياري)</label>
+                        <div class="file-upload">
+                            <input type="file" id="worksheets" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" multiple>
+                            <label for="worksheets" class="file-upload-label">
+                                <span class="file-icon">📎</span>
+                                <div>
+                                    <div style="font-weight: 600;">اضغط لرفع الملفات</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-light);">PDF, Word, أو صور</div>
+                                </div>
+                            </label>
+                        </div>
+                        <div id="fileList" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-light);"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">تقييم الأثر (من 1 إلى 10)</label>
+                        <input type="number" class="form-input" id="impact" min="1" max="10" placeholder="قيّم أثر الاستراتيجية على الطالبات">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>💾</span>
+                        <span>حفظ الاستراتيجية</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- List Strategies Page -->
+        <div id="list" class="page">
+            <div class="table-container">
+                <div class="table-header">📋 قائمة الاستراتيجيات المسجلة</div>
+                <div style="overflow-x: auto;">
+                    <table id="strategiesTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>المعلمة</th>
+                                <th>الاستراتيجية</th>
+                                <th>المادة</th>
+                                <th>أوراق العمل</th>
+                                <th>التقييم</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="strategiesBody">
+                            <tr>
+                                <td colspan="7">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">📚</div>
+                                        <div class="empty-text">لا توجد استراتيجيات مسجلة بعد</div>
+                                        <button class="btn btn-primary" onclick="showPage('add')">
+                                            <span>➕</span>
+                                            <span>إضافة أول استراتيجية</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact Assessment Page -->
+        <div id="impact" class="page">
+            <h2 style="margin-bottom: 2rem; color: var(--primary); font-family: 'Cairo', sans-serif; text-align: center;">
+                📈 قياس الأثر والتقييم
+            </h2>
+
+            <!-- المؤشرات الرئيسية -->
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-score" id="avgImpact">-</div>
+                    <div class="impact-label">متوسط التقييم العام</div>
+                    <div class="badge badge-success" id="avgBadge">ممتاز</div>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-score" id="participationRate">-</div>
+                    <div class="impact-label">نسبة المشاركة</div>
+                    <div class="badge badge-primary">نشط</div>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-score" id="completionRate">-</div>
+                    <div class="impact-label">نسبة الإنجاز</div>
+                    <div class="badge badge-warning" id="completionBadge">جيد</div>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-score" id="excellenceRate">-</div>
+                    <div class="impact-label">نسبة التميز (9-10)</div>
+                    <div class="badge badge-success">متميز</div>
+                </div>
+            </div>
+
+            <!-- مؤشرات الأداء التفصيلية -->
+            <div class="chart-container">
+                <h3 class="chart-title">📊 مؤشرات الأداء الرئيسية</h3>
+                <div class="impact-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--primary);" id="totalImpactScore">-</div>
+                        <div style="color: var(--text-light); font-size: 0.9rem;">مجموع التقييمات</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--secondary);" id="avgWorksheets">-</div>
+                        <div style="color: var(--text-light); font-size: 0.9rem;">متوسط الأوراق/استراتيجية</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--success);" id="activeTeachers">-</div>
+                        <div style="color: var(--text-light); font-size: 0.9rem;">المعلمات النشيطات</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--accent);" id="avgStrategiesPerTeacher">-</div>
+                        <div style="color: var(--text-light); font-size: 0.9rem;">متوسط الاستراتيجيات/معلمة</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- توزيع التقييمات -->
+            <div class="chart-container">
+                <h3 class="chart-title">📊 توزيع التقييمات</h3>
+                <div id="impactDistribution"></div>
+            </div>
+
+            <!-- أعلى الاستراتيجيات -->
+            <div class="chart-container">
+                <h3 class="chart-title">🎯 الاستراتيجيات الأعلى تقييماً</h3>
+                <div id="topStrategies"></div>
+            </div>
+
+            <!-- أعلى المعلمات -->
+            <div class="chart-container">
+                <h3 class="chart-title">🏆 المعلمات المتميزات</h3>
+                <div id="topTeachers"></div>
+            </div>
+
+            <!-- أثر حسب المادة -->
+            <div class="chart-container">
+                <h3 class="chart-title">📚 أثر الاستراتيجيات حسب المادة</h3>
+                <div id="subjectImpact"></div>
+            </div>
+
+            <!-- نسبة التوثيق -->
+            <div class="chart-container">
+                <h3 class="chart-title">📎 نسبة التوثيق بأوراق العمل</h3>
+                <div id="documentationRate"></div>
+            </div>
+
+            <!-- التقرير التفصيلي -->
+            <div class="chart-container">
+                <h3 class="chart-title">📋 التقرير التفصيلي</h3>
+                <div id="detailedReport" style="line-height: 2; color: var(--text-dark);"></div>
+            </div>
+
+            <!-- التوصيات -->
+            <div class="chart-container">
+                <h3 class="chart-title">💡 التوصيات والخطوات التالية</h3>
+                <div id="recommendations" style="line-height: 2; color: var(--text-dark);"></div>
+            </div>
+
+            <!-- زر تصدير التقرير -->
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-primary" onclick="printImpactReport()">
+                    <span>🖨️</span>
+                    <span>طباعة التقرير</span>
+                </button>
+                <button class="btn btn-secondary" onclick="exportData()" style="margin-right: 1rem;">
+                    <span>📥</span>
+                    <span>تصدير البيانات</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let strategies = JSON.parse(localStorage.getItem('strategies')) || [];
+
+        // Show/Hide pages
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            
+            pages.forEach(page => page.classList.remove('active'));
+            navBtns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(pageName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (pageName === 'dashboard') {
+                updateDashboard();
+            } else if (pageName === 'list') {
+                renderStrategiesList();
+            } else if (pageName === 'impact') {
+                renderImpactAssessment();
+            }
+        }
+
+        // File upload handler
+        document.getElementById('worksheets').addEventListener('change', function(e) {
+            const fileList = document.getElementById('fileList');
+            const files = Array.from(e.target.files);
+            
+            if (files.length > 0) {
+                fileList.innerHTML = files.map(file => `📎 ${file.name}`).join('<br>');
+            } else {
+                fileList.innerHTML = '';
+            }
+        });
+
+        // Add strategy
+        function addStrategy(e) {
+            e.preventDefault();
+            
+            const strategy = {
+                id: Date.now(),
+                teacherName: document.getElementById('teacherName').value,
+                strategyName: document.getElementById('strategyName').value,
+                subject: document.getElementById('subject').value,
+                description: document.getElementById('description').value,
+                worksheets: document.getElementById('worksheets').files.length,
+                impact: parseInt(document.getElementById('impact').value) || 0,
+                date: new Date().toLocaleDateString('ar-SA')
+            };
+
+            strategies.push(strategy);
+            localStorage.setItem('strategies', JSON.stringify(strategies));
+
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+
+            // Reset form
+            document.getElementById('strategyForm').reset();
+            document.getElementById('fileList').innerHTML = '';
+
+            // Update dashboard
+            updateDashboard();
+        }
+
+        // Delete strategy
+        function deleteStrategy(id) {
+            if (confirm('هل أنت متأكد من حذف هذه الاستراتيجية؟')) {
+                strategies = strategies.filter(s => s.id !== id);
+                localStorage.setItem('strategies', JSON.stringify(strategies));
+                renderStrategiesList();
+                updateDashboard();
+            }
+        }
+
+        // Edit strategy (placeholder)
+        function editStrategy(id) {
+            const strategy = strategies.find(s => s.id === id);
+            if (strategy) {
+                showPage('add');
+                document.getElementById('teacherName').value = strategy.teacherName;
+                document.getElementById('strategyName').value = strategy.strategyName;
+                document.getElementById('subject').value = strategy.subject;
+                document.getElementById('description').value = strategy.description;
+                document.getElementById('impact').value = strategy.impact;
+            }
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            const uniqueTeachers = new Set(strategies.map(s => s.teacherName)).size;
+            const uniqueSubjects = new Set(strategies.map(s => s.subject)).size;
+            const totalWorksheets = strategies.reduce((sum, s) => sum + s.worksheets, 0);
+
+            document.getElementById('totalTeachers').textContent = uniqueTeachers;
+            document.getElementById('totalStrategies').textContent = strategies.length;
+            document.getElementById('totalSubjects').textContent = uniqueSubjects;
+            document.getElementById('totalWorksheets').textContent = totalWorksheets;
+
+            // Quick stats
+            const validImpacts = strategies.filter(s => s.impact > 0);
+            const avgImpact = validImpacts.length > 0 
+                ? (validImpacts.reduce((sum, s) => sum + s.impact, 0) / validImpacts.length).toFixed(1)
+                : 0;
+            document.getElementById('dashAvgImpact').textContent = avgImpact > 0 ? `⭐ ${avgImpact}/10` : '-';
+
+            const completionRate = strategies.length > 0 
+                ? ((validImpacts.length / strategies.length) * 100).toFixed(0)
+                : 0;
+            document.getElementById('dashCompletionRate').textContent = completionRate > 0 ? `${completionRate}%` : '-';
+
+            // Top subject
+            const subjectCounts = {};
+            strategies.forEach(s => {
+                subjectCounts[s.subject] = (subjectCounts[s.subject] || 0) + 1;
+            });
+            const topSubject = Object.entries(subjectCounts).sort((a, b) => b[1] - a[1])[0];
+            document.getElementById('dashTopSubject').textContent = topSubject ? topSubject[0] : '-';
+
+            // Top teacher
+            const teacherCounts = {};
+            strategies.forEach(s => {
+                teacherCounts[s.teacherName] = (teacherCounts[s.teacherName] || 0) + 1;
+            });
+            const topTeacher = Object.entries(teacherCounts).sort((a, b) => b[1] - a[1])[0];
+            document.getElementById('dashTopTeacher').textContent = topTeacher ? topTeacher[0] : '-';
+
+            renderSubjectChart();
+            renderTeacherChart();
+            renderDashImpactChart();
+            renderWorksheetChart();
+            renderRecentActivities();
+            renderTopPerformers();
+        }
+
+        // Render subject chart
+        function renderSubjectChart() {
+            const subjectCounts = {};
+            strategies.forEach(s => {
+                subjectCounts[s.subject] = (subjectCounts[s.subject] || 0) + 1;
+            });
+
+            const chartHTML = Object.entries(subjectCounts)
+                .sort((a, b) => b[1] - a[1])
+                .map(([subject, count]) => {
+                    const percentage = (count / strategies.length * 100).toFixed(1);
+                    return `
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span>${subject}</span>
+                                <span>${count} استراتيجية</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: ${percentage}%">
+                                    ${percentage}%
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            document.getElementById('subjectChart').innerHTML = chartHTML || '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+        }
+
+        // Render teacher chart
+        function renderTeacherChart() {
+            const teacherCounts = {};
+            strategies.forEach(s => {
+                teacherCounts[s.teacherName] = (teacherCounts[s.teacherName] || 0) + 1;
+            });
+
+            const chartHTML = Object.entries(teacherCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5)
+                .map(([teacher, count]) => {
+                    const maxCount = Math.max(...Object.values(teacherCounts));
+                    const percentage = (count / maxCount * 100).toFixed(1);
+                    return `
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span>${teacher}</span>
+                                <span>${count} استراتيجية</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: ${percentage}%; background: var(--gradient-warm);">
+                                    ${percentage}%
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            document.getElementById('teacherChart').innerHTML = chartHTML || '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+        }
+
+        // Render dashboard impact chart
+        function renderDashImpactChart() {
+            const validImpacts = strategies.filter(s => s.impact > 0);
+            if (validImpacts.length === 0) {
+                document.getElementById('dashImpactChart').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد تقييمات بعد</div>';
+                return;
+            }
+
+            const impactRanges = {
+                '1-3 ضعيف': 0,
+                '4-6 متوسط': 0,
+                '7-8 جيد': 0,
+                '9-10 ممتاز': 0
+            };
+            
+            validImpacts.forEach(s => {
+                if (s.impact <= 3) impactRanges['1-3 ضعيف']++;
+                else if (s.impact <= 6) impactRanges['4-6 متوسط']++;
+                else if (s.impact <= 8) impactRanges['7-8 جيد']++;
+                else impactRanges['9-10 ممتاز']++;
+            });
+
+            const maxRange = Math.max(...Object.values(impactRanges));
+            const colors = ['#ef5350', '#ff9800', '#66bb6a', '#2e7d32'];
+            
+            const chartHTML = Object.entries(impactRanges).map(([range, count], index) => {
+                const percentage = maxRange > 0 ? (count / maxRange * 100).toFixed(1) : 0;
+                return `
+                    <div class="chart-bar">
+                        <div class="bar-label">
+                            <span>${range}</span>
+                            <span>${count} استراتيجية</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: ${percentage}%; background: ${colors[index]};">
+                                ${count > 0 ? percentage + '%' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('dashImpactChart').innerHTML = chartHTML;
+        }
+
+        // Render worksheet chart
+        function renderWorksheetChart() {
+            if (strategies.length === 0) {
+                document.getElementById('worksheetChart').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+                return;
+            }
+
+            const withWorksheets = strategies.filter(s => s.worksheets > 0).length;
+            const withoutWorksheets = strategies.length - withWorksheets;
+            const withPercentage = ((withWorksheets / strategies.length) * 100).toFixed(1);
+            const withoutPercentage = ((withoutWorksheets / strategies.length) * 100).toFixed(1);
+
+            const chartHTML = `
+                <div class="chart-bar">
+                    <div class="bar-label">
+                        <span>✅ مع أوراق عمل</span>
+                        <span>${withWorksheets} استراتيجية</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: ${withPercentage}%; background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);">
+                            ${withPercentage}%
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar-label">
+                        <span>⬜ بدون أوراق عمل</span>
+                        <span>${withoutWorksheets} استراتيجية</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: ${withoutPercentage}%; background: linear-gradient(135deg, #bdbdbd 0%, #e0e0e0 100%);">
+                            ${withoutPercentage}%
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('worksheetChart').innerHTML = chartHTML;
+        }
+
+        // Render recent activities
+        function renderRecentActivities() {
+            if (strategies.length === 0) {
+                document.getElementById('recentActivities').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد أنشطة بعد</div>';
+                return;
+            }
+
+            const recent = [...strategies]
+                .sort((a, b) => b.id - a.id)
+                .slice(0, 5);
+
+            const activitiesHTML = recent.map((s, index) => `
+                <div style="padding: 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; ${index === 0 ? 'background: rgba(27, 94, 32, 0.03);' : ''}">
+                    <div style="flex-shrink: 0; width: 45px; height: 45px; background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%); color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;">
+                        ${index + 1}
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: var(--primary); margin-bottom: 0.25rem;">${s.strategyName}</div>
+                        <div style="font-size: 0.9rem; color: var(--text-light);">
+                            <span>👩‍🏫 ${s.teacherName}</span>
+                            <span style="margin: 0 0.5rem;">•</span>
+                            <span>📖 ${s.subject}</span>
+                            ${s.impact > 0 ? `<span style="margin: 0 0.5rem;">•</span><span>⭐ ${s.impact}/10</span>` : ''}
+                        </div>
+                    </div>
+                    ${index === 0 ? '<div style="background: #2e7d32; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">جديد</div>' : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('recentActivities').innerHTML = activitiesHTML;
+        }
+
+        // Render top performers
+        function renderTopPerformers() {
+            const validImpacts = strategies.filter(s => s.impact > 0);
+            
+            if (validImpacts.length === 0) {
+                document.getElementById('topPerformers').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد تقييمات بعد</div>';
+                return;
+            }
+
+            const top = [...validImpacts]
+                .sort((a, b) => b.impact - a.impact)
+                .slice(0, 5);
+
+            const performersHTML = top.map((s, index) => {
+                const medals = ['🥇', '🥈', '🥉', '⭐', '⭐'];
+                const colors = ['#ffd700', '#c0c0c0', '#cd7f32', '#4caf50', '#66bb6a'];
+                
+                return `
+                    <div style="padding: 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem;">
+                        <div style="flex-shrink: 0; width: 50px; height: 50px; background: ${colors[index]}; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: var(--shadow-sm);">
+                            ${medals[index]}
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem; font-size: 1.05rem;">${s.strategyName}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-light);">
+                                <span>👩‍🏫 ${s.teacherName}</span>
+                                <span style="margin: 0 0.5rem;">•</span>
+                                <span>📖 ${s.subject}</span>
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.8rem; font-weight: 900; color: var(--primary);">${s.impact}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-light);">من 10</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('topPerformers').innerHTML = performersHTML;
+        }
+
+        // Render strategies list
+        function renderStrategiesList() {
+            const tbody = document.getElementById('strategiesBody');
+            
+            if (strategies.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <div class="empty-icon">📚</div>
+                                <div class="empty-text">لا توجد استراتيجيات مسجلة بعد</div>
+                                <button class="btn btn-primary" onclick="showPage('add')">
+                                    <span>➕</span>
+                                    <span>إضافة أول استراتيجية</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = strategies.map((s, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${s.teacherName}</strong></td>
+                    <td>${s.strategyName}</td>
+                    <td><span class="badge badge-primary">${s.subject}</span></td>
+                    <td>${s.worksheets > 0 ? `${s.worksheets} ملف` : '-'}</td>
+                    <td>${s.impact > 0 ? `⭐ ${s.impact}/10` : '-'}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-icon btn-edit" onclick="editStrategy(${s.id})" title="تعديل">✏️</button>
+                            <button class="btn-icon btn-delete" onclick="deleteStrategy(${s.id})" title="حذف">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render impact assessment
+        function renderImpactAssessment() {
+            if (strategies.length === 0) {
+                document.getElementById('avgImpact').textContent = '-';
+                document.getElementById('participationRate').textContent = '-';
+                document.getElementById('completionRate').textContent = '-';
+                document.getElementById('excellenceRate').textContent = '-';
+                document.getElementById('totalImpactScore').textContent = '-';
+                document.getElementById('avgWorksheets').textContent = '-';
+                document.getElementById('activeTeachers').textContent = '-';
+                document.getElementById('avgStrategiesPerTeacher').textContent = '-';
+                document.getElementById('impactDistribution').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+                document.getElementById('topStrategies').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+                document.getElementById('topTeachers').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+                document.getElementById('subjectImpact').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+                document.getElementById('documentationRate').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+                document.getElementById('detailedReport').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+                document.getElementById('recommendations').innerHTML = '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+                return;
+            }
+
+            // Calculate average impact
+            const validImpacts = strategies.filter(s => s.impact > 0);
+            const avgImpact = validImpacts.length > 0 
+                ? (validImpacts.reduce((sum, s) => sum + s.impact, 0) / validImpacts.length).toFixed(1)
+                : 0;
+            document.getElementById('avgImpact').textContent = avgImpact;
+            
+            // Update badge based on average
+            const avgBadge = document.getElementById('avgBadge');
+            if (avgImpact >= 9) {
+                avgBadge.textContent = 'ممتاز';
+                avgBadge.className = 'badge badge-success';
+            } else if (avgImpact >= 7) {
+                avgBadge.textContent = 'جيد جداً';
+                avgBadge.className = 'badge badge-primary';
+            } else if (avgImpact >= 5) {
+                avgBadge.textContent = 'جيد';
+                avgBadge.className = 'badge badge-warning';
+            } else {
+                avgBadge.textContent = 'يحتاج تحسين';
+                avgBadge.className = 'badge badge-warning';
+            }
+
+            // Calculate participation rate (with worksheets)
+            const withWorksheets = strategies.filter(s => s.worksheets > 0).length;
+            const participationRate = ((withWorksheets / strategies.length) * 100).toFixed(0);
+            document.getElementById('participationRate').textContent = participationRate + '%';
+
+            // Calculate completion rate (with impact assessment)
+            const completionRate = ((validImpacts.length / strategies.length) * 100).toFixed(0);
+            document.getElementById('completionRate').textContent = completionRate + '%';
+            
+            // Update completion badge
+            const completionBadge = document.getElementById('completionBadge');
+            if (completionRate >= 90) {
+                completionBadge.textContent = 'ممتاز';
+                completionBadge.className = 'badge badge-success';
+            } else if (completionRate >= 70) {
+                completionBadge.textContent = 'جيد';
+                completionBadge.className = 'badge badge-primary';
+            } else {
+                completionBadge.textContent = 'يحتاج تحسين';
+                completionBadge.className = 'badge badge-warning';
+            }
+
+            // Calculate excellence rate (9-10)
+            const excellentStrategies = validImpacts.filter(s => s.impact >= 9).length;
+            const excellenceRate = validImpacts.length > 0 
+                ? ((excellentStrategies / validImpacts.length) * 100).toFixed(0)
+                : 0;
+            document.getElementById('excellenceRate').textContent = excellenceRate + '%';
+
+            // Total impact score
+            const totalImpactScore = validImpacts.reduce((sum, s) => sum + s.impact, 0);
+            document.getElementById('totalImpactScore').textContent = totalImpactScore;
+
+            // Average worksheets per strategy
+            const avgWorksheets = (strategies.reduce((sum, s) => sum + s.worksheets, 0) / strategies.length).toFixed(1);
+            document.getElementById('avgWorksheets').textContent = avgWorksheets;
+
+            // Active teachers (with at least one strategy)
+            const uniqueTeachers = new Set(strategies.map(s => s.teacherName)).size;
+            document.getElementById('activeTeachers').textContent = uniqueTeachers;
+
+            // Average strategies per teacher
+            const avgStrategiesPerTeacher = (strategies.length / uniqueTeachers).toFixed(1);
+            document.getElementById('avgStrategiesPerTeacher').textContent = avgStrategiesPerTeacher;
+
+            // Render impact distribution
+            const impactRanges = {
+                'ضعيف (1-3)': 0,
+                'مقبول (4-6)': 0,
+                'جيد (7-8)': 0,
+                'ممتاز (9-10)': 0
+            };
+            
+            validImpacts.forEach(s => {
+                if (s.impact <= 3) impactRanges['ضعيف (1-3)']++;
+                else if (s.impact <= 6) impactRanges['مقبول (4-6)']++;
+                else if (s.impact <= 8) impactRanges['جيد (7-8)']++;
+                else impactRanges['ممتاز (9-10)']++;
+            });
+
+            const maxRange = Math.max(...Object.values(impactRanges));
+            const distributionHTML = Object.entries(impactRanges).map(([range, count]) => {
+                const percentage = maxRange > 0 ? (count / maxRange * 100).toFixed(1) : 0;
+                const actualPercentage = validImpacts.length > 0 ? (count / validImpacts.length * 100).toFixed(1) : 0;
+                return `
+                    <div class="chart-bar">
+                        <div class="bar-label">
+                            <span><strong>${range}</strong></span>
+                            <span>${count} استراتيجية (${actualPercentage}%)</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: ${percentage}%">
+                                ${percentage}%
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('impactDistribution').innerHTML = distributionHTML;
+
+            // Render top strategies
+            const topStrategiesHTML = strategies
+                .filter(s => s.impact > 0)
+                .sort((a, b) => b.impact - a.impact)
+                .slice(0, 10)
+                .map((s, index) => {
+                    const percentage = (s.impact / 10 * 100).toFixed(1);
+                    return `
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span><strong>${index + 1}. ${s.strategyName}</strong> - ${s.teacherName} - ${s.subject}</span>
+                                <span>⭐ ${s.impact}/10</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: ${percentage}%; background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);">
+                                    ${percentage}%
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            document.getElementById('topStrategies').innerHTML = topStrategiesHTML || '<div class="empty-state" style="padding: 2rem;">لا توجد استراتيجيات مقيّمة</div>';
+
+            // Render top teachers
+            const teacherImpacts = {};
+            strategies.forEach(s => {
+                if (!teacherImpacts[s.teacherName]) {
+                    teacherImpacts[s.teacherName] = {
+                        total: 0,
+                        count: 0,
+                        validCount: 0
+                    };
+                }
+                teacherImpacts[s.teacherName].count++;
+                if (s.impact > 0) {
+                    teacherImpacts[s.teacherName].total += s.impact;
+                    teacherImpacts[s.teacherName].validCount++;
+                }
+            });
+
+            const topTeachersHTML = Object.entries(teacherImpacts)
+                .map(([name, data]) => ({
+                    name,
+                    avg: data.validCount > 0 ? data.total / data.validCount : 0,
+                    count: data.count
+                }))
+                .filter(t => t.avg > 0)
+                .sort((a, b) => b.avg - a.avg)
+                .slice(0, 10)
+                .map((teacher, index) => {
+                    const percentage = (teacher.avg / 10 * 100).toFixed(1);
+                    return `
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span><strong>${index + 1}. ${teacher.name}</strong> - ${teacher.count} استراتيجية</span>
+                                <span>⭐ ${teacher.avg.toFixed(1)}/10</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: ${percentage}%; background: linear-gradient(135deg, #1b5e20 0%, #4caf50 100%);">
+                                    ${percentage}%
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            document.getElementById('topTeachers').innerHTML = topTeachersHTML || '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+
+            // Render subject impact
+            const subjectImpacts = {};
+            strategies.forEach(s => {
+                if (!subjectImpacts[s.subject]) {
+                    subjectImpacts[s.subject] = {
+                        total: 0,
+                        count: 0,
+                        validCount: 0
+                    };
+                }
+                subjectImpacts[s.subject].count++;
+                if (s.impact > 0) {
+                    subjectImpacts[s.subject].total += s.impact;
+                    subjectImpacts[s.subject].validCount++;
+                }
+            });
+
+            const subjectImpactHTML = Object.entries(subjectImpacts)
+                .map(([subject, data]) => ({
+                    subject,
+                    avg: data.validCount > 0 ? data.total / data.validCount : 0,
+                    count: data.count
+                }))
+                .filter(s => s.avg > 0)
+                .sort((a, b) => b.avg - a.avg)
+                .map(subject => {
+                    const percentage = (subject.avg / 10 * 100).toFixed(1);
+                    return `
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span><strong>${subject.subject}</strong> - ${subject.count} استراتيجية</span>
+                                <span>⭐ ${subject.avg.toFixed(1)}/10</span>
+                            </div>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width: ${percentage}%; background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);">
+                                    ${percentage}%
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            document.getElementById('subjectImpact').innerHTML = subjectImpactHTML || '<div class="empty-state" style="padding: 2rem;">لا توجد بيانات</div>';
+
+            // Documentation rate chart
+            const documentationHTML = `
+                <div class="chart-bar">
+                    <div class="bar-label">
+                        <span><strong>استراتيجيات موثقة بأوراق عمل</strong></span>
+                        <span>${withWorksheets} من ${strategies.length}</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: ${participationRate}%">
+                            ${participationRate}%
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar-label">
+                        <span><strong>استراتيجيات مقيّمة</strong></span>
+                        <span>${validImpacts.length} من ${strategies.length}</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: ${completionRate}%; background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);">
+                            ${completionRate}%
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('documentationRate').innerHTML = documentationHTML;
+
+            // Detailed report
+            const reportHTML = `
+                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.1rem;">📊 ملخص المبادرة</h4>
+                    <p style="margin-bottom: 0.5rem;">✅ إجمالي الاستراتيجيات المسجلة: <strong>${strategies.length}</strong> استراتيجية</p>
+                    <p style="margin-bottom: 0.5rem;">✅ عدد المعلمات المشاركات: <strong>${uniqueTeachers}</strong> معلمة</p>
+                    <p style="margin-bottom: 0.5rem;">✅ إجمالي أوراق العمل المرفقة: <strong>${strategies.reduce((sum, s) => sum + s.worksheets, 0)}</strong> ورقة</p>
+                    <p style="margin-bottom: 0.5rem;">✅ الاستراتيجيات المقيّمة: <strong>${validImpacts.length}</strong> من ${strategies.length} (<strong>${completionRate}%</strong>)</p>
+                    <p style="margin-bottom: 0.5rem;">✅ متوسط التقييم العام: <strong>${avgImpact}</strong> من 10</p>
+                    <p style="margin-bottom: 0.5rem;">✅ الاستراتيجيات المتميزة (9-10): <strong>${excellentStrategies}</strong> استراتيجية (<strong>${excellenceRate}%</strong>)</p>
+                    <p style="margin-bottom: 0.5rem;">✅ متوسط الاستراتيجيات لكل معلمة: <strong>${avgStrategiesPerTeacher}</strong></p>
+                </div>
+
+                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.1rem;">🎯 نقاط القوة</h4>
+                    ${avgImpact >= 7 ? '<p style="margin-bottom: 0.5rem;">✨ متوسط التقييم <strong>ممتاز</strong> ويعكس جودة الاستراتيجيات المطبقة</p>' : ''}
+                    ${participationRate >= 70 ? '<p style="margin-bottom: 0.5rem;">✨ نسبة <strong>مشاركة عالية</strong> من المعلمات في توثيق الاستراتيجيات</p>' : ''}
+                    ${excellenceRate >= 30 ? '<p style="margin-bottom: 0.5rem;">✨ نسبة <strong>عالية من الاستراتيجيات المتميزة</strong> (تقييم 9-10)</p>' : ''}
+                    ${withWorksheets >= strategies.length * 0.5 ? '<p style="margin-bottom: 0.5rem;">✨ <strong>التزام جيد</strong> بتوثيق الاستراتيجيات بأوراق العمل</p>' : ''}
+                    ${avgStrategiesPerTeacher >= 2 ? '<p style="margin-bottom: 0.5rem;">✨ <strong>تنوع كبير</strong> في الاستراتيجيات المطبقة من كل معلمة</p>' : ''}
+                    ${completionRate >= 80 ? '<p style="margin-bottom: 0.5rem;">✨ <strong>نسبة إنجاز عالية</strong> في تقييم الاستراتيجيات</p>' : ''}
+                </div>
+
+                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.1rem;">🚀 فرص التحسين</h4>
+                    ${completionRate < 100 ? '<p style="margin-bottom: 0.5rem;">💡 تشجيع <strong>جميع المعلمات</strong> على إكمال تقييم أثر استراتيجياتهن</p>' : ''}
+                    ${participationRate < 70 ? '<p style="margin-bottom: 0.5rem;">💡 <strong>زيادة مشاركة المعلمات</strong> في رفع أوراق العمل</p>' : ''}
+                    ${avgStrategiesPerTeacher < 2 ? '<p style="margin-bottom: 0.5rem;">💡 تشجيع المعلمات على <strong>تطبيق أكثر من استراتيجية</strong></p>' : ''}
+                    ${excellenceRate < 30 ? '<p style="margin-bottom: 0.5rem;">💡 العمل على <strong>رفع جودة الاستراتيجيات</strong> للوصول للتميز</p>' : ''}
+                    ${avgImpact < 7 ? '<p style="margin-bottom: 0.5rem;">💡 مراجعة الاستراتيجيات ذات التقييم المنخفض و<strong>تطويرها</strong></p>' : ''}
+                </div>
+            `;
+            document.getElementById('detailedReport').innerHTML = reportHTML;
+
+            // Recommendations
+            const recommendationsHTML = `
+                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.1rem;">📌 توصيات عامة</h4>
+                    <p style="margin-bottom: 0.5rem;">1️⃣ عقد <strong>ورشة عمل</strong> لمشاركة أفضل الممارسات من الاستراتيجيات الأعلى تقييماً</p>
+                    <p style="margin-bottom: 0.5rem;">2️⃣ <strong>تكريم المعلمات المتميزات</strong> لتحفيز باقي المعلمات</p>
+                    <p style="margin-bottom: 0.5rem;">3️⃣ إنشاء <strong>بنك للاستراتيجيات الناجحة</strong> يمكن الرجوع إليه</p>
+                    <p style="margin-bottom: 0.5rem;">4️⃣ تنظيم <strong>جلسات تبادل خبرات</strong> بين المعلمات</p>
+                    <p style="margin-bottom: 0.5rem;">5️⃣ توثيق <strong>قصص النجاح</strong> وأثر الاستراتيجيات على الطالبات</p>
+                </div>
+
+                <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.1rem;">📅 الخطوات التالية</h4>
+                    <p style="margin-bottom: 0.5rem;">✓ متابعة المعلمات اللاتي لم يقمن بتقييم استراتيجياتهن</p>
+                    <p style="margin-bottom: 0.5rem;">✓ جمع ملاحظات الطالبات حول فعالية الاستراتيجيات</p>
+                    <p style="margin-bottom: 0.5rem;">✓ تطوير نماذج موحدة لتوثيق الاستراتيجيات</p>
+                    <p style="margin-bottom: 0.5rem;">✓ إعداد تقرير شهري لمتابعة تقدم المبادرة</p>
+                    <p style="margin-bottom: 0.5rem;">✓ توسيع المبادرة لتشمل مواد دراسية أخرى</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); padding: 1.5rem; border-radius: 8px; color: white;">
+                    <h4 style="margin-bottom: 1rem; font-size: 1.1rem;">💫 رسالة تحفيزية</h4>
+                    <p style="line-height: 1.8; opacity: 0.95;">
+                        نشكر جميع المعلمات على جهودهن المتميزة في تطبيق الاستراتيجيات النوعية. 
+                        كل استراتيجية تطبق هي <strong>خطوة نحو تحسين جودة التعليم</strong> وتمكين طالباتنا من التفوق والإبداع. 
+                        نتطلع لمزيد من <strong>الابتكار والتميز</strong> في الفصل الدراسي القادم.
+                    </p>
+                    <p style="margin-top: 1rem; font-weight: 700; text-align: center; font-size: 1.1rem;">
+                        معاً نحو التميز التعليمي 🌟
+                    </p>
+                </div>
+            `;
+            document.getElementById('recommendations').innerHTML = recommendationsHTML;
+        }
+
+        // Print impact report
+        function printImpactReport() {
+            window.print();
+        }
+
+        // Export data as JSON
+        function exportData() {
+            const dataStr = JSON.stringify(strategies, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'استراتيجيات-مجمع-السحن.json';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
